@@ -139,6 +139,7 @@ function FontMenu({ value, onChange }) {
 
 export function BrandPanel() {
   const [brand, setBrand] = useState(loadBrand);
+  const [open, setOpen] = useState(false);
 
   function update(next) {
     applyBrand(next);
@@ -149,7 +150,17 @@ export function BrandPanel() {
   const tint = resolvedTint(brand);
 
   return (
-    <aside className="brand-panel">
+    <aside className={open ? 'brand-panel open' : 'brand-panel'}>
+      <button
+        type="button"
+        className="brand-toggle"
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <i style={{ background: brand.primary }} />
+        <span>{open ? 'Close' : 'Brand'}</span>
+      </button>
+      <div className="brand-body">
       <p className="brand-kicker">Outside the app</p>
       <h2>Brand</h2>
       <div className="brand-presets">
@@ -189,6 +200,7 @@ export function BrandPanel() {
         <span>Type</span>
         <FontMenu value={brand.font} onChange={(font) => update({ ...brand, font })} />
       </label>
+      </div>
     </aside>
   );
 }

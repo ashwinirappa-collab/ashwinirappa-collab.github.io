@@ -82,14 +82,7 @@ export function Onboard({ api }) {
   const last = index === slides.length - 1;
   return (
     <section className="onboard">
-      <div className="slide-photo" style={{ backgroundImage: `url(${PHOTOS[slide.photo]})` }}>
-        <div className="slide-shade" />
-        <div className="slide-copy">
-          {slide.kicker ? <div className="kicker">{slide.kicker}</div> : null}
-          <h2>{slide.headline}</h2>
-          <div className="subhead">{slide.sub}</div>
-        </div>
-      </div>
+      <div className="slide-photo" style={{ backgroundImage: `url(${PHOTOS[slide.photo]})` }} />
       <h3>{slide.title}</h3>
       <p className="blurb">{slide.body}</p>
       <div className="dots" role="tablist">
@@ -243,7 +236,7 @@ export function SignUp({ api }) {
         </PrimaryButton>
         <div className="or">or</div>
         <SocialSignIn api={api} />
-        <p className="center" style={{ marginTop: 16 }}>
+        <p className="auth-switch" style={{ marginTop: 16 }}>
           Already have an account?{' '}
           <button className="btn text" type="button" onClick={api.back}>
             Sign In
@@ -832,7 +825,7 @@ export function Home({ api }) {
           <h3>{promo.cardTitle}</h3>
           <p>{promo.cardSub}</p>
         </div>
-        <button className="btn primary" onClick={() => api.go('promo', { promoId: promo.id })}>
+        <button className="btn primary" onClick={() => api.sheet({ type: 'promo', id: promo.id })}>
           Read more
         </button>
       </article>

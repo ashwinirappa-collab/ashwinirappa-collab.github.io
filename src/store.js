@@ -23,7 +23,7 @@ import {
   quote,
 } from './logic';
 
-const KEY = 'gyg-glass-v1';
+const KEY = 'gyg-glass-v2';
 
 export function freshState() {
   return {
@@ -54,7 +54,7 @@ export function freshState() {
     pointsRedeem: 0,
     appliedVoucherId: null,
     language: 'English',
-    dark: false,
+    dark: true,
     privacy: { offers: true, email: false },
     walletNoted: false,
     dineConfirmed: false,

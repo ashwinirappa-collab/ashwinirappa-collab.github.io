@@ -443,6 +443,26 @@ function Sheets({ api }) {
       </Sheet>
     );
   }
+  if (sheet.type === 'promo') {
+    const promo = PROMOS.find((entry) => entry.id === sheet.id) || PROMOS[0];
+    return (
+      <Sheet title={promo.headline || promo.cardTitle} onClose={close}>
+        <div className="promo-sheet">
+          <img className="promo-sheet-photo" src={promo.photo || '/images/texas-hero.jpg'} alt="" />
+          <p className="muted promo-sheet-date">{promo.date}</p>
+          {promo.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <h3>Terms and conditions</h3>
+          <ul className="terms">
+            {promo.terms.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </div>
+      </Sheet>
+    );
+  }
   if (sheet.type === 'offer') {
     const offer = offerById(sheet.id);
     if (!offer) return null;

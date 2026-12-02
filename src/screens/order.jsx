@@ -490,6 +490,14 @@ export function OrderDetail({ api, onMinimize }) {
               </li>
             ))}
           </ul>
+          <div className="hline" />
+          <div className="section-label">Bill summary</div>
+          <div className="sum-row"><span>Item total</span><span>{money(bill.subtotal)}</span></div>
+          {bill.voucherAmount > 0 ? <div className="sum-row"><span>Voucher</span><span>−{money(bill.voucherAmount)}</span></div> : null}
+          {bill.pointsOff > 0 ? <div className="sum-row"><span>Points</span><span>−{money(bill.pointsOff)}</span></div> : null}
+          {bill.tip > 0 ? <div className="sum-row"><span>Tip</span><span>{money(bill.tip)}</span></div> : null}
+          <div className="hline" />
+          <div className="sum-row"><strong>{order.status === 'Completed' ? 'Paid' : 'To pay'}</strong><strong>{money(bill.total)}</strong></div>
         </article>
 
         <button type="button" className="track-card track-help" onClick={() => api.go('doc', { doc: 'faq' })}>
@@ -500,16 +508,6 @@ export function OrderDetail({ api, onMinimize }) {
           </span>
           <Icon name="chevron" size={16} />
         </button>
-
-        <article className="track-card">
-          <div className="section-label">Bill summary</div>
-          <div className="sum-row"><span>Item total</span><span>{money(bill.subtotal)}</span></div>
-          {bill.voucherAmount > 0 ? <div className="sum-row"><span>Voucher</span><span>−{money(bill.voucherAmount)}</span></div> : null}
-          {bill.pointsOff > 0 ? <div className="sum-row"><span>Points</span><span>−{money(bill.pointsOff)}</span></div> : null}
-          {bill.tip > 0 ? <div className="sum-row"><span>Tip</span><span>{money(bill.tip)}</span></div> : null}
-          <div className="hline" />
-          <div className="sum-row"><strong>{order.status === 'Completed' ? 'Paid' : 'To pay'}</strong><strong>{money(bill.total)}</strong></div>
-        </article>
 
         <article className="track-card">
           <div className="track-person">
